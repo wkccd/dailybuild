@@ -23,12 +23,12 @@ jobs:
       - name: Clone makeself repository
         run: git clone https://github.com/megastep/makeself.git
 
-      - name: Fetch latest prerelease info
+      - name: Fetch latest release info
         id: fetch_release
         run: |
           curl -s https://api.github.com/repos/kenzok8/openwrt-clashoo/releases \
-            | jq 'map(sort_by(.published_at) | last' \
-            > release.json
+          | jq 'sort_by(.published_at) | last' \
+          > release.json
 
       - name: Parse asset download URLs
         id: parse_assets
