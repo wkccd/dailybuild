@@ -19,16 +19,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      
 
       - name: Fetch latest release tag from sing-box Core
         id: fetch_latest_tag
         run: |
           latest_tag=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases \
-          | jq -r 'sort_by(.published_at) | reverse | map(select(.prerelease==false)) | .[0].tag_name')
+            | jq -r 'sort_by(.published_at) | last | .tag_name')
           echo "LATEST_TAG=$latest_tag" >> $GITHUB_ENV
           echo "最新版本:$latest_tag"
-
+    
       - name: Clone makeself repository
         run: git clone https://github.com/megastep/makeself.git
 
