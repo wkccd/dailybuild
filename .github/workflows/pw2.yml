@@ -22,8 +22,16 @@ jobs:
       - name: Fetch latest release tag from Passwall2
         id: fetch_latest_tag
         run: |
-          latest_tag=$(curl -s https://api.github.com/repos/Openwrt-Passwall/openwrt-passwall2/releases/latest | jq -r '.tag_name')
+          latest_tag=$(curl -s https://api.github.com/repos/Openwrt-Passwall/openwrt-passwall2/releases \
+            | jq -r 'sort_by(.published_at) | last | .tag_name // empty')
+    
+          if [ -z "$latest_tag" ] || [ "$latest_tag" = "null" ]; then
+            echo "获取最新版本失败"
+            exit 1
+          fi
+    
           echo "LATEST_TAG=$latest_tag" >> $GITHUB_ENV
+          echo "最新版本: $latest_tag"
 
       - name: Clone makeself repository
         run: git clone https://github.com/megastep/makeself.git
